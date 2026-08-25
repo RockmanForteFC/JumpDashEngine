@@ -20,3 +20,7 @@ data_*/
 mono_crash.*.json
 
 .DS_Store
+
+# Sub-game & build export directory
+build/
+game/
