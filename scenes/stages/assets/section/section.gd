@@ -31,6 +31,9 @@ var limit_right: float
 var limit_bottom: float
 var limits:Dictionary
 
+export(bool) var _transition_left := true
+export(bool) var _transition_right := true
+
 var transition_dir: Vector2
 var add_boss_door_offset: float
 
@@ -97,10 +100,12 @@ func _update_direction(previous_section: Section) -> void:
 			# print("Transition Direction: UP")
 	else:
 		if global_position.x > previous_section.global_position.x:
-			transition_dir = Vector2.RIGHT
+			if previous_section._transition_right:
+				transition_dir = Vector2.RIGHT
 			# print("Transition Direction: RIGHT")
 		else:
-			transition_dir = Vector2.LEFT
+			if previous_section._transition_left:
+				transition_dir = Vector2.LEFT
 			# print("Transition Direction: LEFT")
 
 func _set_width(value: int) -> void:
