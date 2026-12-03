@@ -82,7 +82,7 @@ var best_time_trial_world_record:float = 999999.0
 #onready var _fade_effect := $"UI/FadeEffects"
 onready var _health_bar := get_bar("health")
 onready var _weapon_bar := get_bar("weapon")
-onready var _pause := $"UI/PauseMenu"
+var _pause: Node
 onready var _tt
 #onready var _gui_game_over := $"GUI/GameOver"
 onready var _gui_weapon_icon_overhead := $"UI/WeaponIconOverhead"
@@ -102,6 +102,7 @@ func _init() -> void:
 	PlayerValues.active_in_stage = false
 
 func _ready() -> void:
+	_pause = get_node_or_null("UI/PauseMenu")
 	get_tree().set_screen_stretch(SceneTree.STRETCH_MODE_VIEWPORT,SceneTree.STRETCH_ASPECT_KEEP,Vector2(256,224),1.0)
 	set_process(false)
 	set_physics_process(false)
