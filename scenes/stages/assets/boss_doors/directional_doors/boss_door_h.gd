@@ -8,6 +8,7 @@ extends "boss_door_base.gd"
 func on_entered(body: PhysicsBody2D) -> void:
 	if not body is Player or (locked or temp_lock):
 		return
+	PlayerValues.door_transitioning = self
 	self.player = body as Player
 	Physics.is_in_pausible_state = false
 	open_door()
