@@ -51,7 +51,6 @@ func open():
 	open_door()
 
 func close():
-	emit_signal("closed")
 	$"Sprite/AnimationPlayer".play_backwards("Open_and_Close")
 	$AudioStreamPlayer.play()
 	close_door()
@@ -93,15 +92,22 @@ func on_exited(body: PhysicsBody2D):
 	assert(false, "Implementing classes must define method `on_exited`")
 
 func on_animation_finished(anim_name: String) -> void:
-	if player and is_door_open():
-		if not player.is_dead:
-			if _section_1.active:
-				_section_2.on_body_entered_for_boss_doors(player, self)
-			else:
-				_section_1.on_body_entered_for_boss_doors(player, self)
+	if player:
+		if is_door_open():
+			if not player.is_dead:
+				if _section_1.active:
+					_section_2.on_body_entered_for_boss_doors(player, self)
+				else:
+					_section_1.on_body_entered_for_boss_doors(player, self)
+		else:
+			PlayerValues.door_transitioning = null
+			emit_signal("closed")
 
 func on_locking_enemy_dead():
 	temp_lock = false
 	$Area2D/CollisionShape2D.set_deferred("disabled",true)
 	yield(get_tree(),"idle_frame")
 	$Area2D/CollisionShape2D.set_deferred("disabled",false)
+
+func on_transition_end():
+	close()

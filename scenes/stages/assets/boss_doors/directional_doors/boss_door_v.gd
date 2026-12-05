@@ -27,6 +27,7 @@ func on_restarted() -> void:
 func on_entered(body: PhysicsBody2D) -> void:
 	if not body is Player or (locked or temp_lock):
 		return
+	PlayerValues.door_transitioning = self
 	self.player = body as Player
 	self.player.boss_door_transition = true
 	Physics.is_in_pausible_state = false

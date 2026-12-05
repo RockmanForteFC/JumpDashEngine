@@ -41,6 +41,7 @@ var player:Player setget _set_player
 var health:int = MAX_HEALTH
 
 var is_teleporting:bool = false
+var door_transitioning: Node
 var is_in_special_game_mode:bool = false
 var is_in_refights:bool = false
 var special_mode = ""
