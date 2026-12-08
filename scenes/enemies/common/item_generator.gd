@@ -66,7 +66,7 @@ func drop_item() -> void:
 		item_drop.can_despawn = true if not _is_tank else false
 		var pos = Vector2(global_position.x, global_position.y -10)
 		item_drop.global_position = pos
-		item_drop.velocity.y = -140
+#		item_drop.velocity.y = -140
 		Physics.current_stage.call_deferred("add_child", item_drop)
 
 func drop_specific_item(item:String) -> void:
