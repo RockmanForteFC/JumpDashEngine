@@ -312,7 +312,7 @@ tracks/1/loop_wrap = true
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/keys = {
-"times": PoolRealArray( 0.04 ),
+"times": PoolRealArray( 0.31 ),
 "transitions": PoolRealArray( 1 ),
 "values": [ {
 "args": [  ],
