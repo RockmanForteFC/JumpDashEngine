@@ -30,15 +30,6 @@ func _enter() -> void:
 	owner.is_dead = true
 	owner.is_in_water = false
 	owner.buffering_charge = false
-
-	# Short screen freeze before death explosion.
-	get_tree().paused = true
-	var pause_mode_temp := animation_player.pause_mode
-	animation_player.pause_mode = PAUSE_MODE_PROCESS
-	animation_player.play("Hurt")
-	yield(get_tree().create_timer(FREEZE_TIME), "timeout")
-	animation_player.pause_mode = pause_mode_temp
-	get_tree().paused = false
 	owner.emit_signal("death_freeze_finished")
 
 	# Vanish and explode
