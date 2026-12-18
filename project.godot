@@ -57,7 +57,7 @@ _global_script_classes=[ {
 "base": "KinematicBody2D",
 "class": "Player",
 "language": "GDScript",
-"path": "res://scenes/players/Mega Man/scripts/mega_man.gd"
+"path": "res://scenes/players/base/player_base.gd"
 }, {
 "base": "Timer",
 "class": "PreciseTimer",
